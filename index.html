@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatomante – Novas Tiragens</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--ink:#0c0a09;--panel:#16110f;--gold:#c9a56a;--gold-soft:#e6d3ab;--wine:#5a1a26;--cream:#efe6d6;--muted:#a79d8c}
+body{background:var(--ink);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;line-height:1.7}
+h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',serif;font-weight:400}
+a{color:var(--gold)}
+.navbar{background:rgba(12,10,9,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(201,165,106,.25)}
+.navbar-brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-soft)}
+.nav-link{color:var(--cream)}.nav-link:hover{color:var(--gold)}
+.btn-gold{background:var(--gold);color:var(--ink);border:0;font-weight:500;padding:.7rem 1.8rem;border-radius:50rem}
+.btn-gold:hover{background:var(--gold-soft);color:var(--ink)}
+.btn-line{border:1px solid var(--gold);color:var(--gold);padding:.7rem 1.8rem;border-radius:50rem}
+.btn-line:hover{background:var(--gold);color:var(--ink)}
+.hero{padding:7rem 0 5rem;background:radial-gradient(circle at 75% 40%,rgba(201,165,106,.16),transparent 55%)}
+.hero h1{font-size:clamp(3rem,8vw,5.8rem);line-height:1;color:var(--gold-soft)}
+.hero h1 em{display:block;color:var(--cream);font-size:.55em;margin-top:.4rem}
+.hero .lead{max-width:34rem;color:var(--muted);font-weight:300}
+.logo-wrap{max-width:420px;margin:auto}
+.logo-wrap img{width:100%;border-radius:50%;box-shadow:0 0 90px rgba(201,165,106,.25)}
+@media(prefers-reduced-motion:no-preference){.logo-wrap img{animation:float 7s ease-in-out infinite}}
+@keyframes float{50%{transform:translateY(-10px)}}
+section{padding:5rem 0}
+.sec-title{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--gold-soft)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border:0;opacity:.5;margin:0}
+.nav-pills .nav-link{border:1px solid rgba(201,165,106,.4);border-radius:50rem;color:var(--cream);margin:.25rem;padding:.6rem 1.4rem}
+.nav-pills .nav-link.active{background:var(--wine);border-color:var(--gold);color:var(--gold-soft)}
+.panel{background:var(--panel);border:1px solid rgba(201,165,106,.3);border-radius:1.2rem;padding:2rem}
+.deck{display:grid;gap:.9rem;justify-content:center}
+.slot{width:76px;height:116px;border:1px solid var(--gold);border-radius:.6rem;background:#1d1613;color:var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s;font-family:'Cormorant Garamond',serif;font-size:1.3rem;padding:0}
+.slot span.star{font-size:1.5rem;line-height:1}
+.slot:hover,.slot:focus-visible{background:#2a1f19;outline:2px solid var(--gold-soft);outline-offset:2px}
+.slot.active{background:var(--wine);color:var(--gold-soft);box-shadow:0 0 22px rgba(201,165,106,.4)}
+.meaning{min-height:5.5rem;border-left:2px solid var(--gold);padding-left:1rem}
+.meaning h4{color:var(--gold-soft);font-size:1.8rem;margin:0}
+.pos-list{list-style:none;padding:0;margin:0}
+.pos-list li button{width:100%;text-align:left;background:none;border:0;color:var(--cream);padding:.5rem .6rem;border-radius:.6rem;display:flex;gap:.8rem;align-items:center;font-weight:300}
+.pos-list li button:hover,.pos-list li button.active{background:rgba(201,165,106,.12);color:var(--gold-soft)}
+.pos-list b{flex:0 0 1.9rem;height:1.9rem;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:600}
+.pos-list button.active b{background:var(--gold);color:var(--ink)}
+.tag{color:var(--muted)}
+footer{padding:3rem 0;border-top:1px solid rgba(201,165,106,.25);color:var(--muted)}
+:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-md sticky-top navbar-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#topo"><img src="logo.png" alt="" width="36" height="36" class="rounded-circle">Gatomante</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#tiragens">Tiragens</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 order-2 order-lg-1">
+        <h1>Novas tiragens<em>com a mesma energia de sempre</em></h1>
+        <p class="lead mt-4">Novas formas de olhar para sua jornada: finanças, autoestima e os caminhos que ainda estão por baixo da superfície.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#tiragens" class="btn btn-gold">Conhecer as tiragens</a>
+          <a href="#contato" class="btn btn-line">Quero uma leitura</a>
+        </div>
+      </div>
+      <div class="col-lg-5 order-1 order-lg-2">
+        <div class="logo-wrap"><img src="logo.png" alt="Gato preto sobre a lua com três cartas de tarô: lua, sol e estrela"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<hr class="divider">
+
+<section id="tiragens">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="sec-title">Escolha sua tiragem</h2>
+      <p class="tag mx-auto" style="max-width:34rem">Toque em uma carta do diagrama para ver o que cada posição quer responder.</p>
+    </div>
+
+    <ul class="nav nav-pills justify-content-center mb-4" id="abas" role="tablist"></ul>
+    <div class="tab-content" id="conteudo"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="contato">
+  <div class="container text-center">
+    <h2 class="sec-title">Que a intuição também ilumine seus próximos passos</h2>
+    <p class="tag mx-auto mt-3" style="max-width:32rem">Escolha a tiragem que combina com o seu momento e peça sua leitura.</p>
+    <!-- Troque o número abaixo pelo seu WhatsApp (ex.: 5515999999999) -->
+    <a id="zap" class="btn btn-gold mt-3" href="https://wa.me/5515996481948" target="_blank" rel="noopener">Pedir minha leitura</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span class="serif fs-5 text-warning-emphasis" style="color:var(--gold-soft)!important">Gatomante</span>
+    <span id="ano"></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Dados do catálogo
+const tiragens = [
+  { id:'financeira', nome:'Surpresa Financeira',
+    desc:'Uma visão clara das finanças e dos caminhos para seguir em frente.',
+    cols:2, grid:[[1,2],[3,4]],
+    pos:['Minha vida financeira no momento presente.','Como lido com o dinheiro?','Existem melhorias para os próximos quatro meses?','Conselho para seguir em frente.'] },
+  { id:'glamour', nome:'Jogo do Glamour',
+    desc:'Uma leitura voltada ao autoconhecimento, à autoestima e ao reconhecimento das próprias qualidades.',
+    grid:[[1,2,3,4,5],[6,7,8,9,10]],
+    pos:['O que é lindo em mim?','O que fortalece a minha autoestima?','O que me faz único(a)?','Qual é a minha qualidade mais admirável?','O que me faz brilhar?','Como posso reconhecer minha beleza externa?','E a interna?','Como posso reconhecer o meu valor?','Como posso viver os prazeres e alegrias da vida?','Como posso ser glamouroso(a)?'] },
+  { id:'persefone', nome:'Método de Perséfone',
+    desc:'Uma tiragem profunda para olhar além do óbvio e encontrar o seu próximo passo. Inspirada no mito de Perséfone, ilumina o que está visível e o que mora nas camadas mais profundas, trazendo clareza, integração e direcionamento.',
+    grid:[[0,1,0],[2,3,4],[0,5,0]],
+    pos:['Acima da superfície: influências conscientes.','O que nutre.','O que precisa ser transformado.','A ação necessária.','Abaixo da superfície: influências inconscientes.'] }
+];
+
+const abas = document.getElementById('abas');
+const conteudo = document.getElementById('conteudo');
+
+tiragens.forEach((t, i) => {
+  // aba
+  abas.insertAdjacentHTML('beforeend',
+    `<li class="nav-item" role="presentation"><button class="nav-link ${i===0?'active':''}" data-bs-toggle="pill" data-bs-target="#p-${t.id}" type="button" role="tab">${t.nome}</button></li>`);
+
+  // diagrama
+  const cols = t.grid[0].length;
+  let cartas = '';
+  t.grid.forEach(linha => linha.forEach(n => {
+    cartas += n === 0
+      ? '<div class="slot" style="visibility:hidden"></div>'
+      : `<button class="slot" data-n="${n}" aria-label="Posição ${n}"><span class="star">✦</span>${n}</button>`;
+  }));
+
+  const lista = t.pos.map((p, k) =>
+    `<li><button data-n="${k+1}"><b>${k+1}</b><span>${p}</span></button></li>`).join('');
+
+  conteudo.insertAdjacentHTML('beforeend', `
+    <div class="tab-pane fade ${i===0?'show active':''}" id="p-${t.id}" role="tabpanel" data-id="${t.id}">
+      <div class="panel">
+        <h3 class="fs-1 serif" style="color:var(--gold-soft)">${t.nome}</h3>
+        <p class="tag mb-4" style="max-width:44rem">${t.desc}</p>
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5"><div class="deck" style="grid-template-columns:repeat(${cols},auto)">${cartas}</div></div>
+          <div class="col-lg-7">
+            <div class="meaning mb-4"><h4 class="out">Escolha uma carta</h4></div>
+            <ul class="pos-list">${lista}</ul>
+          </div>
+        </div>
+      </div>
+    </div>`);
+});
+
+// Seleção de posição (carta ou item da lista)
+conteudo.addEventListener('click', e => {
+  const alvo = e.target.closest('[data-n]');
+  if (!alvo) return;
+  const pane = alvo.closest('.tab-pane');
+  const n = alvo.dataset.n;
+  const t = tiragens.find(x => x.id === pane.dataset.id);
+  pane.querySelectorAll('[data-n]').forEach(el => el.classList.toggle('active', el.dataset.n === n));
+  pane.querySelector('.out').textContent = `${n}. ${t.pos[n-1]}`;
+});
+
+document.getElementById('ano').textContent = '© ' + new Date().getFullYear() + ' Gatomante';
+</script>
+</body>
+</html>
