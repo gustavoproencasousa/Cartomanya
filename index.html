@@ -39,6 +39,7 @@ section{padding:5rem 0}
 .slot span.star{font-size:1.5rem;line-height:1}
 .slot:hover,.slot:focus-visible{background:#2a1f19;outline:2px solid var(--gold-soft);outline-offset:2px}
 .slot.active{background:var(--wine);color:var(--gold-soft);box-shadow:0 0 22px rgba(201,165,106,.4)}
+.col-head{text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-soft);line-height:1.2}
 .meaning{min-height:5.5rem;border-left:2px solid var(--gold);padding-left:1rem}
 .meaning h4{color:var(--gold-soft);font-size:1.8rem;margin:0}
 .pos-list{list-style:none;padding:0;margin:0}
@@ -123,10 +124,11 @@ const tiragens = [
     desc:'Uma visão clara das finanças e dos caminhos para seguir em frente.',
     cols:2, grid:[[1,2],[3,4]],
     pos:['Minha vida financeira no momento presente.','Como lido com o dinheiro?','Existem melhorias para os próximos quatro meses?','Conselho para seguir em frente.'] },
-  { id:'glamour', nome:'Jogo do Glamour',
-    desc:'Uma leitura voltada ao autoconhecimento, à autoestima e ao reconhecimento das próprias qualidades.',
-    grid:[[1,2,3,4,5],[6,7,8,9,10]],
-    pos:['O que é lindo em mim?','O que fortalece a minha autoestima?','O que me faz único(a)?','Qual é a minha qualidade mais admirável?','O que me faz brilhar?','Como posso reconhecer minha beleza externa?','E a interna?','Como posso reconhecer o meu valor?','Como posso viver os prazeres e alegrias da vida?','Como posso ser glamouroso(a)?'] },
+  { id:'Afrodite', nome:'Templo de Afrodite',
+    desc:'Uma leitura voltada para amor, relacionamento, o que a pessoa pensa, sente, ações, atração e conexões afetivas',
+    heads:['Você','Conselho','Parceiro'],
+    grid:[[1,0,4],[2,7,5],[3,0,6]],
+    pos:['Você: seus pensamentos.','Você: seus sentimentos.','Você: suas intenções.','Parceiro: seus pensamentos.','Parceiro: seus sentimentos.','Parceiro: suas intenções.','Conselho.'] },
   { id:'persefone', nome:'Método de Perséfone',
     desc:'Uma tiragem profunda para olhar além do óbvio e encontrar o seu próximo passo. Inspirada no mito de Perséfone, ilumina o que está visível e o que mora nas camadas mais profundas, trazendo clareza, integração e direcionamento.',
     grid:[[0,1,0],[2,3,4],[0,5,0]],
@@ -143,7 +145,7 @@ tiragens.forEach((t, i) => {
 
   // diagrama
   const cols = t.grid[0].length;
-  let cartas = '';
+  let cartas = (t.heads || []).map(h => `<div class="col-head">${h}</div>`).join('');
   t.grid.forEach(linha => linha.forEach(n => {
     cartas += n === 0
       ? '<div class="slot" style="visibility:hidden"></div>'
@@ -161,7 +163,7 @@ tiragens.forEach((t, i) => {
         <div class="row g-5 align-items-center">
           <div class="col-lg-5"><div class="deck" style="grid-template-columns:repeat(${cols},auto)">${cartas}</div></div>
           <div class="col-lg-7">
-            <div class="meaning mb-4"><h4 class="out">Escolha uma carta</h4></div>
+            <div class="meaning mb-4"><h3 class="out"><b>Escolha uma carta</b></h3></div>
             <ul class="pos-list">${lista}</ul>
           </div>
         </div>
