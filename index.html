@@ -48,6 +48,10 @@ section{padding:5rem 0}
 .pos-list b{flex:0 0 1.9rem;height:1.9rem;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:600}
 .pos-list button.active b{background:var(--gold);color:var(--ink)}
 .tag{color:var(--muted)}
+.sobre-box{display:flex;gap:1.5rem;align-items:center}
+.sobre-ico{width:110px;height:110px;flex:0 0 auto}
+@media(max-width:575px){.sobre-box{flex-direction:column;text-align:center}}
+.sobre-tit{display:inline-block;background:var(--wine);color:var(--gold-soft);border-radius:50rem;padding:.2rem 1.4rem;font-size:1.5rem;margin-bottom:1rem}
 footer{padding:3rem 0;border-top:1px solid rgba(201,165,106,.25);color:var(--muted)}
 :focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
 </style>
@@ -100,11 +104,35 @@ footer{padding:3rem 0;border-top:1px solid rgba(201,165,106,.25);color:var(--mut
 
 <hr class="divider">
 
+<section id="sobre_mim">
+  <div class="container" style="max-width:820px">
+    <h2 class="sec-title text-center">Sobre mim</h2>
+    <p class="mx-auto mt-3 text-center fs-5" style="max-width:36rem">Sou estudante de cartomancia, tarot waite, baralho cigano e outros oráculos em breve. Para melhorar minha prática estou iniciando meus atendimentos com valores sociais.</p>
+
+    <div class="panel mt-5 sobre-box">
+      <img src="icone-objetivo.png" alt="" class="sobre-ico">
+      <div>
+        <h3 class="sobre-tit">Meu objetivo é</h3>
+        <p class="mb-0 fs-5">oferecer um espaço de acolhimento, reflexão e autoconhecimento por meio das cartas. Um ambiente seguro e sigiloso.</p>
+      </div>
+    </div>
+
+    <div class="panel mt-4 sobre-box">
+      <img src="icone-observacao.png" alt="" class="sobre-ico">
+      <div>
+        <h3 class="sobre-tit">Observação</h3>
+        <p class="mb-0">Os atendimentos são voltados para orientação e desenvolvimento pessoal. Não substitui acompanhamento médico, psicológico ou jurídico. Não respondo temas como: gravidez, saúde de crianças ou parentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
 <section id="contato">
   <div class="container text-center">
     <h2 class="sec-title">Que a intuição também ilumine seus próximos passos</h2>
     <p class="tag mx-auto mt-3" style="max-width:32rem">Escolha a tiragem que combina com o seu momento e peça sua leitura.</p>
-    <!-- Troque o número abaixo pelo seu WhatsApp (ex.: 5515999999999) -->
     <a id="zap" class="btn btn-gold mt-3" href="https://wa.me/5515996481948" target="_blank" rel="noopener">Pedir minha leitura</a>
   </div>
 </section>
@@ -120,17 +148,30 @@ footer{padding:3rem 0;border-top:1px solid rgba(201,165,106,.25);color:var(--mut
 <script>
 // Dados do catálogo
 const tiragens = [
+  { id:'objetiva', nome:'Pergunta Objetiva',
+    desc:'Uma pergunta de sim ou não, com uma orientação breve',
+    carta: 'O que você deseja saber?',
+    cols:1, grid:[[1]],
+    pos:['Sim / Não?'] },
+  { id:'tema', nome:'Pergunta Específica com aprofundamento',
+    desc:'Para uma questão específica que necessita de clareza e aprofundamento maior na resposta',
+    carta: 'O que você deseja saber?',
+    cols:1, grid:[[1]],
+    pos:['Sua resposta na ponta da língua'] },
   { id:'financeira', nome:'Surpresa Financeira',
     desc:'Uma visão clara das finanças e dos caminhos para seguir em frente.',
+    carta: 'Escolha uma carta',
     cols:2, grid:[[1,2],[3,4]],
     pos:['Minha vida financeira no momento presente.','Como lido com o dinheiro?','Existem melhorias para os próximos quatro meses?','Conselho para seguir em frente.'] },
   { id:'Afrodite', nome:'Templo de Afrodite',
     desc:'Uma leitura voltada para amor, relacionamento, o que a pessoa pensa, sente, ações, atração e conexões afetivas',
+    carta: 'Escolha uma carta',
     heads:['Você','Conselho','Parceiro'],
     grid:[[1,0,4],[2,7,5],[3,0,6]],
     pos:['Você: seus pensamentos.','Você: seus sentimentos.','Você: suas intenções.','Parceiro: seus pensamentos.','Parceiro: seus sentimentos.','Parceiro: suas intenções.','Conselho.'] },
   { id:'persefone', nome:'Método de Perséfone',
     desc:'Uma tiragem profunda para olhar além do óbvio e encontrar o seu próximo passo. Inspirada no mito de Perséfone, ilumina o que está visível e o que mora nas camadas mais profundas, trazendo clareza, integração e direcionamento.',
+    carta: 'Escolha uma carta',
     grid:[[0,1,0],[2,3,4],[0,5,0]],
     pos:['Acima da superfície: influências conscientes.','O que nutre.','O que precisa ser transformado.','A ação necessária.','Abaixo da superfície: influências inconscientes.'] }
 ];
@@ -163,7 +204,7 @@ tiragens.forEach((t, i) => {
         <div class="row g-5 align-items-center">
           <div class="col-lg-5"><div class="deck" style="grid-template-columns:repeat(${cols},auto)">${cartas}</div></div>
           <div class="col-lg-7">
-            <div class="meaning mb-4"><h3 class="out"><b>Escolha uma carta</b></h3></div>
+            <div class="meaning mb-4"><h3 class="out"><b>${t.carta}</b></h3></div>
             <ul class="pos-list">${lista}</ul>
           </div>
         </div>
